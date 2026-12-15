@@ -7,7 +7,7 @@ html, body {
 }
 button { font-family: inherit; color: inherit; cursor: pointer; }
 [hidden] { display: none !important; }
-canvas#field { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+canvas#gl, canvas#field { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
 
 :root {
   --c0: #ff7a1a; --c1: #16c0b0;
