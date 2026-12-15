@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Pro Street Football</title>
+<meta name="description" content="Arcade 5-on-5 street football for your phone. Juke, spin, fill the Hype meter and take it to the house.">
+<meta name="theme-color" content="#14151a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Street Football">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="field"></canvas>
+
+<!-- In-game HUD -->
+<div id="hud" hidden>
+  <div id="scorebar">
+    <div class="team t0"><span class="abbr">SLD</span><span class="pts" id="s0">0</span></div>
+    <div id="situation"><div id="downtxt">1st &amp; 15</div><div id="spot">Own 15</div></div>
+    <div class="team t1"><span class="pts" id="s1">0</span><span class="abbr">DOG</span></div>
+    <button id="pausebtn" aria-label="Pause">❚❚</button>
+  </div>
+  <div id="meters">
+    <div class="meter"><div class="fill" id="h0"></div><span>HYPE</span></div>
+    <div class="meter right"><div class="fill" id="h1"></div><span>HYPE</span></div>
+  </div>
+  <div id="banner"></div>
+  <div id="hint"></div>
+
+  <div id="stick"><div id="stickbase"><div id="knob"></div></div></div>
+  <div id="buttons"></div>
+  <div id="turbobar"><div id="turbofill"></div></div>
+  <button id="hikebtn" hidden>HIKE</button>
+</div>
+
+<!-- Title -->
+<div id="title" class="overlay">
+  <div class="logo">
+    <div class="l1">PRO</div>
+    <div class="l2">STREET</div>
+    <div class="l3">FOOTBALL</div>
+  </div>
+  <div class="matchup">
+    <span class="chip-team t0">Southside Sliders</span><span class="vs">vs</span><span class="chip-team t1">Dockyard Dogs</span>
+  </div>
+  <div class="opt"><div class="lbl">Court</div><div class="chips" id="venues"></div></div>
+  <div class="opt"><div class="lbl">Difficulty</div><div class="chips" id="diffs"></div></div>
+  <div class="opt"><div class="lbl">Game to</div><div class="chips" id="targets"></div></div>
+  <button class="big" id="playbtn">PLAY</button>
+  <div class="row">
+    <button class="small" id="howbtn">How to play</button>
+    <button class="small" id="soundbtn">Sound: on</button>
+  </div>
+  <div id="record"></div>
+  <a class="home" href="https://mikerosoftgames.pages.dev/#prostreetfootball">◂ Return to MikeroSoft Games</a>
+</div>
+
+<!-- How to play -->
+<div id="how" class="overlay" hidden>
+  <h2>How to play</h2>
+  <ul>
+    <li><b>5 on 5, no refs.</b> You move up the field. Get the ball 15 yards for a first down; you have 4 tries.</li>
+    <li><b>Call a play</b>, then press <b>HIKE</b>. Move with the stick in the bottom-left.</li>
+    <li><b>Pass</b> by tapping a receiver, or his <b>A / B / C</b> button. Green bubble = open, red = covered.</li>
+    <li><b>With the ball</b>: <b>JUKE</b> and <b>SPIN</b> make a tackler miss if you time them as he dives in. Hold <b>TURBO</b> to burn.</li>
+    <li><b>Style</b> (jukes, broken tackles, big hits, picks) fills your <b>HYPE</b> meter. Full? Tap <b>HYPE</b>: 6 seconds where nobody can bring your runner down, or your defense flies to the ball.</li>
+    <li><b>On defense</b> you control the player with the ring. <b>DIVE</b> to tackle, <b>SWITCH</b> to the player nearest the ball. Get under a pass to pick it off.</li>
+    <li>Touchdowns are worth <b>7</b>. Tackled in your own end zone is a <b>safety</b>: 2 for them.</li>
+  </ul>
+  <button class="big" id="howclose">Got it</button>
+</div>
+
+<!-- Play call -->
+<div id="playcall" class="overlay" hidden>
+  <div class="pchead"><span id="pctitle">Call a play</span><span id="pcsit"></span></div>
+  <div id="cards"></div>
+</div>
+
+<!-- Pause -->
+<div id="pause" class="overlay" hidden>
+  <h2>Paused</h2>
+  <button class="big" id="resumebtn">Resume</button>
+  <button class="small" id="psoundbtn">Sound: on</button>
+  <button class="small" id="quitbtn">Quit to title</button>
+</div>
+
+<!-- Game over -->
+<div id="over" class="overlay" hidden>
+  <h2 id="overtitle">You win!</h2>
+  <div id="finalscore"></div>
+  <div id="stats"></div>
+  <button class="big" id="againbtn">Rematch</button>
+  <button class="small" id="totitle">Title screen</button>
+</div>
+
+<div id="rotate">Turn your phone upright to play</div>
+<script src="game.js"></script>
+</body>
+</html>
